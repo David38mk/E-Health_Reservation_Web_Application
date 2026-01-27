@@ -1,0 +1,44 @@
+﻿@model Ehealth.Models.Patient
+
+@{
+    ViewData["Title"] = "Patient Details";
+    ViewData["PageTitle"] = "Patient Details";
+    ViewData["PageSubtitle"] = "Profile overview.";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="glass-card p-4 p-lg-5">
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                <div>
+                    <div class="text-muted small">Patient</div>
+                    <h3 class="mb-1">@Model.FirstName @Model.LastName</h3>
+                    <div class="text-muted small">ID: @Model.Id</div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Edit</a>
+                    <a asp-action="Index" class="btn btn-link">Back</a>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);">
+                        <div class="text-muted small">Date of birth</div>
+                        <div class="fw-semibold">@Model.DateOfBirth.ToString("yyyy-MM-dd")</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);">
+                        <div class="text-muted small">Phone number</div>
+                        <div class="fw-semibold">@Model.PhoneNumber</div>
+                    </div>
+                </div>
+            </div>
+
+            @* If you later support patient photos, show them here *@
+        </div>
+    </div>
+</div>

@@ -1,0 +1,76 @@
+﻿@model Ehealth.Models.Hospital
+
+@{
+    ViewData["Title"] = "Doctors";
+    bool isAdmin = User.IsInRole("Admin");
+}
+
+<div class="glass-card p-4 p-md-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+        <div>
+            <h1 class="page-title mb-1">Doctors</h1>
+            <p class="page-subtitle mb-0">@Model.Name • @Model.Address</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-light">Back to Hospitals</a>
+    </div>
+
+    @if (Model.Doctors == null || !Model.Doctors.Any())
+    {
+        <div class="glass-card p-4">
+            <p class="text-muted mb-0">No doctors are assigned to this hospital.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var d in Model.Doctors.OrderBy(x => x.LastName).ThenBy(x => x.FirstName))
+            {
+                <div class="col-12 col-md-6 col-xl-4">
+                    <div class="glass-card p-3 h-100">
+                        <div class="d-flex gap-3 align-items-center">
+                            <div style="width:64px;height:64px;">
+                                @if (!string.IsNullOrWhiteSpace(d.photoPath))
+                                {
+                                    <img src="@d.photoPath" class="rounded-4" style="width:64px;height:64px;object-fit:cover;" />
+                                }
+                                else
+                                {
+                                    <img src="~/uploads/photos/no-image.png" class="rounded-4" style="width:64px;height:64px;object-fit:cover;" />
+                                }
+                            </div>
+
+                            <div class="flex-grow-1">
+                                <div class="fw-semibold">@d.FullName</div>
+                                <div class="small text-muted">@((d.Specialty != null) ? d.Specialty.Name : "—")</div>
+                                <div class="small text-muted">@d.PhoneNumber</div>
+                            </div>
+
+                            <div class="text-end">
+                                <div class="small text-muted">Rating</div>
+                                <div class="fw-semibold">@d.Rating</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            @if (isAdmin)
+                            {
+                                <a asp-controller="Doctors" asp-action="Edit" asp-route-id="@d.Id" class="btn btn-sm btn-primary">Edit</a>
+                                <a asp-controller="Doctors" asp-action="Details" asp-route-id="@d.Id" class="btn btn-sm btn-outline-light">Details</a>
+                                <a asp-controller="Doctors" asp-action="Delete" asp-route-id="@d.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            }
+                            else
+                            {
+                                <a asp-controller="Doctors" asp-action="Availability" asp-route-id="@d.Id" class="btn btn-sm btn-outline-primary">
+                                    View availability
+                                </a>
+                                <a asp-controller="Doctors" asp-action="CreateConsult" asp-route-id="@d.Id" class="btn btn-sm btn-outline-light">
+                                    Online consult
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Ehealth.Models.DoctorAvailability>
+
+@{
+    ViewData["Title"] = "My Availabilities";
+    ViewData["PageTitle"] = "My Availabilities";
+    ViewData["PageSubtitle"] = "Manage your weekly slots and see what’s booked.";
+}
+
+<div class="glass-card p-4 p-md-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h1 class="page-title mb-1">My availabilities</h1>
+            <p class="page-subtitle mb-0">Booked slots are locked, free slots are visible to patients.</p>
+        </div>
+
+        <a asp-action="CreateAvailability" class="btn btn-primary">
+            Add weekly availability
+        </a>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="glass-card p-4">
+            <p class="text-muted mb-0">No slots created yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var a in Model.OrderBy(x => x.StartTime))
+            {
+                <div class="col-12 col-md-6 col-xl-4">
+                    <div class="glass-card p-3 h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="small text-muted">Start</div>
+                                <div class="fw-semibold">@a.StartTime</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="small text-muted">End</div>
+                                <div class="fw-semibold">@a.EndTime</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 d-flex justify-content-between align-items-center">
+                            @if (a.IsBooked)
+                            {
+                                <span class="badge rounded-pill text-bg-warning">Booked</span>
+                            }
+                            else
+                            {
+                                <span class="badge rounded-pill text-bg-success">Free</span>
+                            }
+
+                            <span class="small text-muted">Slot ID: @a.Id</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

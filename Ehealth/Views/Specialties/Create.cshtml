@@ -1,0 +1,37 @@
+﻿@model Ehealth.Models.Specialty
+
+@{
+    ViewData["Title"] = "Create Specialty";
+    ViewData["PageTitle"] = "Create Specialty";
+    ViewData["PageSubtitle"] = "Add a new medical specialty for doctor profiles.";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+        <div class="glass-card p-4">
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" placeholder="e.g. Cardiology" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                    <div class="form-text">Keep it short and clear (patients will see this).</div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <a asp-action="Index" class="btn btn-link">Back</a>
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

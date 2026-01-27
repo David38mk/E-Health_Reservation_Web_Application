@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Ehealth.Models.Patient>
+
+@{
+    ViewData["Title"] = "Patients";
+}
+
+<div class="glass">
+    <div class="glass-header">
+        <div>
+            <h1 class="page-title mb-1">Patients</h1>
+            <div class="subtle">Registered patient accounts.</div>
+        </div>
+
+        <a class="btn btn-primary" asp-action="Create">+ Register patient</a>
+    </div>
+
+    <div class="glass-body">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>First name</th>
+                    <th>Last name</th>
+                    <th>Date of birth</th>
+                    <th>Phone</th>
+                    <th class="text-end" style="width:240px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><strong>@item.FirstName</strong></td>
+                        <td><strong>@item.LastName</strong></td>
+                        <td class="subtle">@item.DateOfBirth.ToString("yyyy-MM-dd")</td>
+                        <td class="subtle">@item.PhoneNumber</td>
+                        <td class="text-end">
+                            <div class="actions">
+                                <a class="btn btn-ghost btn-sm" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                                <a class="btn btn-ghost btn-sm" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                                <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

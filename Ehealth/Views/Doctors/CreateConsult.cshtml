@@ -1,0 +1,49 @@
+﻿@model Ehealth.Viewmodels.CreateOnlineConsultVM
+
+@{
+    ViewData["Title"] = "Online Consult";
+    ViewData["PageTitle"] = "Online Consult";
+    ViewData["PageSubtitle"] = "Ask a question — attach an image if needed.";
+}
+
+<div class="glass-card p-4 p-md-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h1 class="page-title mb-1">Online consult</h1>
+            @if (ViewBag.DoctorName != null)
+            {
+                <p class="page-subtitle mb-0">Doctor: <span class="fw-semibold">@ViewBag.DoctorName</span></p>
+            }
+        </div>
+        <a asp-controller="Doctors" asp-action="Index" class="btn btn-outline-light">Back</a>
+    </div>
+
+    <form asp-action="CreateConsult" method="post" enctype="multipart/form-data" class="glass-card p-4">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <input type="hidden" asp-for="DoctorId" />
+
+        <div class="mb-3">
+            <label asp-for="Question" class="form-label"></label>
+            <textarea asp-for="Question" class="form-control" rows="5"
+                      placeholder="Describe your symptoms or question clearly..."></textarea>
+            <span asp-validation-for="Question" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Image" class="form-label">Attach image (optional)</label>
+            <input asp-for="Image" type="file" class="form-control" accept="image/*" />
+            <div class="form-text text-muted">Optional, useful for reports / skin issues / medication images.</div>
+            <span asp-validation-for="Image" class="text-danger"></span>
+        </div>
+
+        <button class="btn btn-primary px-4" type="submit">Send consult</button>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Ehealth.Models.OnlineConsult>
+
+@{
+    ViewData["Title"] = "My Consults";
+    ViewData["PageTitle"] = "My Consults";
+    ViewData["PageSubtitle"] = "Track your questions and view doctor replies.";
+}
+
+<div class="glass-card p-4 p-md-5">
+    <div class="mb-4">
+        <h1 class="page-title mb-1">My consults</h1>
+        <p class="page-subtitle mb-0">Open a consult to see the full question + answer.</p>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="glass-card p-4">
+            <p class="text-muted mb-0">No consults yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="glass-card p-3">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th class="text-end"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model.OrderByDescending(x => x.CreatedAt))
+                        {
+                            <tr>
+                                <td class="fw-semibold">@c.Doctor?.FullName</td>
+                                <td>
+                                    @if (c.Status?.ToLower() == "answered")
+                                    {
+                                        <span class="badge rounded-pill text-bg-success">Answered</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill text-bg-warning">Pending</span>
+                                    }
+                                </td>
+                                <td class="text-muted">@c.CreatedAt</td>
+                                <td class="text-end">
+                                    <a asp-action="ConsultDetails" asp-route-id="@c.Id" class="btn btn-sm btn-outline-light">
+                                        Open
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,61 @@
+﻿@model Ehealth.Viewmodels.CreateWeeklyAvailabilityVM
+
+@{
+    ViewData["Title"] = "Create Weekly Availability";
+    ViewData["PageTitle"] = "Create Weekly Availability";
+    ViewData["PageSubtitle"] = "Generate repeating weekly slots for the next weeks.";
+}
+
+<div class="glass-card p-4 p-md-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h1 class="page-title mb-1">Create weekly availability</h1>
+            <p class="page-subtitle mb-0">Pick a day + time range, then choose how many weeks ahead.</p>
+        </div>
+        <a asp-action="MyAvailabilities" class="btn btn-outline-light">Back</a>
+    </div>
+
+    <form asp-action="CreateAvailability" method="post" class="glass-card p-4">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="DayOfWeek" class="form-label"></label>
+                <select asp-for="DayOfWeek" class="form-select"
+                        asp-items="Html.GetEnumSelectList<DayOfWeek>()"></select>
+                <span asp-validation-for="DayOfWeek" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="Start" class="form-label"></label>
+                <input asp-for="Start" class="form-control" type="time" />
+                <span asp-validation-for="Start" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="End" class="form-label"></label>
+                <input asp-for="End" class="form-control" type="time" />
+                <span asp-validation-for="End" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="WeeksAhead" class="form-label"></label>
+                <input asp-for="WeeksAhead" class="form-control" />
+                <div class="form-text text-muted">Example: 8 = create this weekly slot for the next 8 weeks.</div>
+                <span asp-validation-for="WeeksAhead" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 pt-2">
+                <button class="btn btn-primary px-4" type="submit">Create slots</button>
+                <a asp-action="MyAvailabilities" class="btn btn-outline-light ms-2">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

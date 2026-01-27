@@ -1,0 +1,41 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Ehealth.Areas.Identity.Data
+
+@inject SignInManager<EhealthUser> SignInManager
+@inject UserManager<EhealthUser> UserManager
+
+<ul class="navbar-nav align-items-lg-center gap-2">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item d-none d-lg-block">
+            <span class="chip">
+                <span class="chip-dot"></span>
+                @UserManager.GetUserName(User)
+            </span>
+        </li>
+
+        <li class="nav-item d-lg-none">
+            <a id="manage" class="nav-link nav-pill" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">
+                Account
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <form id="logoutForm" class="d-inline" asp-area="Identity" asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button id="logout" type="submit" class="btn btn-ghost">
+                    Logout
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="btn btn-ghost" id="register" asp-controller="Patients" asp-action="Create">Register</a>
+        </li>
+        <li class="nav-item">
+            <a class="btn btn-primary-soft" id="login" asp-area="Identity" asp-page="/Account/Login">Login</a>
+        </li>
+    }
+</ul>

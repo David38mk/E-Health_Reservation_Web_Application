@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Ehealth.Models.Appointment>
+
+@{
+    ViewData["Title"] = "My Patients";
+    ViewData["PageTitle"] = "My Patients";
+    ViewData["PageSubtitle"] = "Booked appointments from your availability slots.";
+}
+
+<div class="glass-card p-4 p-md-5">
+    <div class="mb-4">
+        <h1 class="page-title mb-1">My patients</h1>
+        <p class="page-subtitle mb-0">Each row is a booked appointment linked to a time slot.</p>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="glass-card p-4">
+            <p class="text-muted mb-0">No booked appointments yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="glass-card p-3">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Slot Start</th>
+                            <th>Slot End</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var a in Model.OrderByDescending(x => x.CreatedAt))
+                        {
+                            <tr>
+                                <td class="fw-semibold">@a.Patient?.FirstName @a.Patient?.LastName</td>
+                                <td>@a.DoctorAvailability?.StartTime</td>
+                                <td>@a.DoctorAvailability?.EndTime</td>
+                                <td>
+                                    <span class="badge rounded-pill text-bg-light">@a.Status</span>
+                                </td>
+                                <td class="text-muted">@a.CreatedAt</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

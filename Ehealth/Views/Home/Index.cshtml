@@ -1,0 +1,134 @@
+﻿@using System.Security.Claims
+@{
+    ViewData["Title"] = "Home";
+
+    bool isAuth = User?.Identity?.IsAuthenticated == true;
+    bool isAdmin = User.IsInRole("Admin");
+    bool isHA = User.IsInRole("HospitalAdmin");
+    bool isDoctor = User.IsInRole("Doctor");
+    bool isPatient = User.IsInRole("Patient");
+}
+
+<div class="glass-card p-4 p-md-5 hero">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+        <div>
+            <div class="pill mb-3">Ehealth • Modern clinical platform</div>
+
+            <h1 class="display-5 fw-semibold mb-2">Care, simplified.</h1>
+            <p class="lead text-muted mb-4" style="max-width: 60ch;">
+                Browse hospitals and doctors, manage availability, book appointments, and handle online consults —
+                all in one clean, fast experience.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary px-4" asp-controller="Hospitals" asp-action="Index">Browse hospitals</a>
+                <a class="btn btn-outline-light px-4" asp-controller="Doctors" asp-action="Index">Browse doctors</a>
+
+                @if (!isAuth)
+                {
+                    <a class="btn btn-ghost px-4" asp-controller="Patients" asp-action="Create">Register</a>
+                    <a class="btn btn-ghost px-4" asp-area="Identity" asp-page="/Account/Login">Login</a>
+                }
+            </div>
+        </div>
+
+        <div class="glass-card p-4 hero-side">
+            <div class="small text-muted mb-2">Quick access</div>
+
+            @if (!isAuth)
+            {
+                <div class="fw-semibold mb-1">Get started</div>
+                <div class="text-muted small mb-3">Create an account to book and consult online.</div>
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary" asp-controller="Patients" asp-action="Create">Register</a>
+                    <a class="btn btn-outline-light" asp-area="Identity" asp-page="/Account/Login">Login</a>
+                </div>
+            }
+            else if (isAdmin)
+            {
+                <div class="fw-semibold mb-1">Admin dashboard</div>
+                <div class="text-muted small mb-3">Manage hospitals, doctors, patients, and specialties.</div>
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary" asp-controller="Hospitals" asp-action="Index">Hospitals</a>
+                    <a class="btn btn-outline-light" asp-controller="Doctors" asp-action="Index">Doctors</a>
+                    <a class="btn btn-outline-light" asp-controller="Patients" asp-action="Index">Patients</a>
+                    <a class="btn btn-outline-light" asp-controller="Specialties" asp-action="Index">Specialties</a>
+                </div>
+            }
+            else if (isHA)
+            {
+                <div class="fw-semibold mb-1">Hospital admin</div>
+                <div class="text-muted small mb-3">Manage your hospital profile and doctors.</div>
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary" asp-controller="Hospitals" asp-action="MyProfile">My profile</a>
+                    <a class="btn btn-outline-light" asp-controller="Hospitals" asp-action="MyDoctors">My doctors</a>
+                </div>
+            }
+            else if (isDoctor)
+            {
+                <div class="fw-semibold mb-1">Doctor workspace</div>
+                <div class="text-muted small mb-3">Availability, patients, and consults.</div>
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary" asp-controller="Doctors" asp-action="MyAvailabilities">My availabilities</a>
+                    <a class="btn btn-outline-light" asp-controller="Doctors" asp-action="MyPatients">My patients</a>
+                    <a class="btn btn-outline-light" asp-controller="Doctors" asp-action="OnlineConsults">Online consults</a>
+                </div>
+            }
+            else if (isPatient)
+            {
+                <div class="fw-semibold mb-1">Patient area</div>
+                <div class="text-muted small mb-3">Find doctors and track consults.</div>
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary" asp-controller="Doctors" asp-action="Index">Find a doctor</a>
+                    <a class="btn btn-outline-light" asp-controller="Doctors" asp-action="MyConsults">My consults</a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <hr class="my-4 opacity-25" />
+
+    <div class="row g-3">
+        <div class="col-12 col-md-4">
+            <div class="glass-card p-4 h-100">
+                <div class="fw-semibold mb-1">Appointments</div>
+                <div class="text-muted small mb-3">Book verified time slots from a doctor’s availability.</div>
+                <a class="btn btn-sm btn-outline-light" asp-controller="Doctors" asp-action="Index">Explore doctors</a>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="glass-card p-4 h-100">
+                <div class="fw-semibold mb-1">Weekly availability</div>
+                <div class="text-muted small mb-3">Doctors can generate repeating weekly schedules in seconds.</div>
+                @if (isDoctor)
+                {
+                    <a class="btn btn-sm btn-outline-light" asp-controller="Doctors" asp-action="MyAvailabilities">Manage mine</a>
+                }
+                else
+                {
+                    <a class="btn btn-sm btn-outline-light" asp-controller="Doctors" asp-action="Index">View slots</a>
+                }
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="glass-card p-4 h-100">
+                <div class="fw-semibold mb-1">Online consults</div>
+                <div class="text-muted small mb-3">Ask questions with optional images and receive a structured answer.</div>
+                @if (isDoctor)
+                {
+                    <a class="btn btn-sm btn-outline-light" asp-controller="Doctors" asp-action="OnlineConsults">Open inbox</a>
+                }
+                else if (isPatient)
+                {
+                    <a class="btn btn-sm btn-outline-light" asp-controller="Doctors" asp-action="MyConsults">My consults</a>
+                }
+                else
+                {
+                    <a class="btn btn-sm btn-outline-light" asp-controller="Doctors" asp-action="Index">Find a doctor</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,149 @@
+﻿@model Ehealth.Viewmodels.EditDoctorVM
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Edit Doctor";
+
+    bool isAdmin = User.IsInRole("Admin");
+    bool isHA = User.IsInRole("HospitalAdmin");
+    bool isDoctor = User.IsInRole("Doctor");
+
+    string postAction = (isAdmin || isHA) ? "Edit" : "EditMyProfile";
+    var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+    bool isMyProfile = isDoctor && Model.Doctor.IdentityUserId == currentUserId;
+}
+
+<div class="glass-card p-4 p-md-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h1 class="page-title mb-1">@((isMyProfile) ? "Edit My Profile" : "Edit Doctor")</h1>
+            <p class="page-subtitle mb-0">@Model.Doctor.FullName</p>
+        </div>
+
+        <div class="d-flex gap-2">
+            @if (isAdmin)
+            {
+                <a asp-action="Index" class="btn btn-outline-light">Back</a>
+            }
+            else if (isHA)
+            {
+                <a asp-controller="Hospitals" asp-action="MyDoctors" class="btn btn-outline-light">Back</a>
+            }
+            else if (isDoctor)
+            {
+                <a asp-action="MyProfile" class="btn btn-outline-light">Back</a>
+            }
+        </div>
+    </div>
+
+    <form asp-action="@postAction"
+          asp-route-id="@Model.Doctor.Id"
+          method="post"
+          enctype="multipart/form-data">
+
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <input type="hidden" asp-for="Doctor.Id" />
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="glass-card p-3 h-100">
+                    <h5 class="mb-3">Photo</h5>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ExistingPhotoPath))
+                    {
+                        <img src="@Model.ExistingPhotoPath" class="w-100 rounded-4 mb-3" style="max-height:220px;object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <img src="~/uploads/photos/no-image.png" class="w-100 rounded-4 mb-3" style="max-height:220px;object-fit:cover;" />
+                    }
+
+                    <label asp-for="Photo" class="form-label"></label>
+                    <input asp-for="Photo" type="file" class="form-control" accept="image/*" />
+                    <span asp-validation-for="Photo" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="glass-card p-4">
+                    <h5 class="mb-3">Profile details</h5>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Doctor.FirstName" class="form-label"></label>
+                            <input asp-for="Doctor.FirstName" class="form-control" />
+                            <span asp-validation-for="Doctor.FirstName" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Doctor.LastName" class="form-label"></label>
+                            <input asp-for="Doctor.LastName" class="form-control" />
+                            <span asp-validation-for="Doctor.LastName" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Doctor.PhoneNumber" class="form-label"></label>
+                            <input asp-for="Doctor.PhoneNumber" class="form-control" />
+                            <span asp-validation-for="Doctor.PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Doctor.Rating" class="form-label"></label>
+                            <input asp-for="Doctor.Rating" class="form-control" />
+                            <span asp-validation-for="Doctor.Rating" class="text-danger"></span>
+                        </div>
+
+                        @* Specialty *@
+                        @if (isAdmin || isHA)
+                        {
+                            <div class="col-md-6">
+                                <label asp-for="Doctor.SpecialtyId" class="form-label"></label>
+                                <select asp-for="Doctor.SpecialtyId" class="form-select" asp-items="ViewBag.SpecialtyId">
+                                    <option value="">-- Select Specialty --</option>
+                                </select>
+                                <span asp-validation-for="Doctor.SpecialtyId" class="text-danger"></span>
+                            </div>
+                        }
+                        else
+                        {
+                            <input type="hidden" asp-for="Doctor.SpecialtyId" />
+                        }
+
+                        @* Hospital (Admin only) *@
+                        @if (isAdmin)
+                        {
+                            <div class="col-md-6">
+                                <label asp-for="Doctor.HospitalId" class="form-label"></label>
+                                <select asp-for="Doctor.HospitalId" class="form-select" asp-items="ViewBag.HospitalId">
+                                    <option value="">-- Select Hospital --</option>
+                                </select>
+                                <span asp-validation-for="Doctor.HospitalId" class="text-danger"></span>
+                            </div>
+                        }
+                        else
+                        {
+                            <input type="hidden" asp-for="Doctor.HospitalId" />
+                        }
+
+                        <div class="col-12 pt-2">
+                            <button type="submit" class="btn btn-primary px-4">Save</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-muted small mt-3">
+                    Tip: Hospital admins can edit doctors in their hospital; doctors can edit only their own profile.
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

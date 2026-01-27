@@ -1,0 +1,438 @@
+/* =========================
+   EHEALTH — Glass / Clinical UI
+   Single clean file (no duplicates)
+   ========================= */
+
+/* =============== Theme =============== */
+:root {
+    --bg: #071417; /* deep clean */
+    --card: rgba(255,255,255,.08); /* glass */
+    --card2: rgba(255,255,255,.06);
+    --border: rgba(255,255,255,.14);
+    --text: rgba(255,255,255,.92);
+    --muted: rgba(255,255,255,.70);
+    /* Primary = teal/cyan */
+    --primary: #25D6C7;
+    --primary2: #3AA0FF;
+    --shadow: 0 18px 50px rgba(0,0,0,.35);
+    --radius: 18px;
+}
+
+/* =============== Base / Layout =============== */
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+.app-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(37,214,199,.14), transparent 60%), radial-gradient(900px 500px at 90% 20%, rgba(58,160,255,.12), transparent 60%), linear-gradient(180deg, #061114, #061114);
+}
+
+/* main should take remaining space so footer never floats */
+main {
+    flex: 1;
+}
+
+.app-container {
+    flex: 1;
+    padding-top: 18px;
+}
+
+.app-footer {
+    margin-top: auto;
+}
+
+/* links */
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+    a:hover {
+        color: #7ff7ee;
+    }
+
+.link-muted {
+    color: var(--muted);
+}
+
+    .link-muted:hover {
+        color: var(--text);
+    }
+
+/* =============== Ambient Background =============== */
+.app-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.blob {
+    position: absolute;
+    filter: blur(40px);
+    opacity: .55;
+    border-radius: 999px;
+}
+
+.blob-1 {
+    width: 520px;
+    height: 520px;
+    left: -120px;
+    top: 80px;
+    background: radial-gradient(circle at 30% 30%, rgba(37,214,199,.75), rgba(37,214,199,0));
+}
+
+.blob-2 {
+    width: 560px;
+    height: 560px;
+    right: -170px;
+    top: -80px;
+    background: radial-gradient(circle at 30% 30%, rgba(58,160,255,.75), rgba(58,160,255,0));
+}
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    opacity: .25;
+}
+
+/* =============== Navbar =============== */
+.app-nav {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(10, 24, 28, .55);
+    border-bottom: 1px solid rgba(255,255,255,.10);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    color: var(--text) !important;
+}
+
+.brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--primary), var(--primary2));
+    box-shadow: 0 0 0 6px rgba(37,214,199,.14);
+}
+
+.nav-pill {
+    color: var(--muted) !important;
+    padding: 8px 12px !important;
+    border-radius: 999px;
+}
+
+    .nav-pill:hover {
+        color: var(--text) !important;
+        background: rgba(255,255,255,.07);
+    }
+
+/* =============== Glass Components =============== */
+.glass-card,
+.card-glass,
+.glass {
+    background: linear-gradient(180deg, var(--card), var(--card2));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.card-glass {
+    padding: 18px;
+}
+
+.glass-header {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.glass-body {
+    padding: 16px 18px;
+}
+
+.page-header {
+    padding: 18px 18px;
+    margin-bottom: 18px;
+}
+
+.page-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: .2px;
+    color: var(--text);
+}
+
+.page-subtitle,
+.subtle {
+    color: var(--muted);
+}
+
+/* Tiny chip/pill */
+.pill,
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--primary);
+    box-shadow: 0 0 0 6px rgba(37,214,199,.10);
+}
+
+/* =============== Forms =============== */
+.form-control,
+.form-select {
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.06);
+    color: var(--text);
+}
+
+   
+    .form-select option {
+        background: #071417;
+        color: rgba(255,255,255,.92);
+    }
+
+        
+        .form-select option:disabled {
+            color: rgba(255,255,255,.55);
+        }
+
+    .form-control::placeholder {
+        color: rgba(255,255,255,.45);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        outline: none;
+        box-shadow: 0 0 0 .18rem rgba(37,214,199,.22) !important;
+        border-color: rgba(37,214,199,.45);
+        background: rgba(255,255,255,.08);
+    }
+
+    /* Fix default bootstrap focus ring clash */
+    .btn:focus, .btn:active:focus, .btn-link.nav-link:focus,
+    .form-control:focus, .form-check-input:focus {
+        box-shadow: 0 0 0 .18rem rgba(37,214,199,.22) !important;
+    }
+
+.form-control,
+.form-select,
+textarea {
+    color: rgba(255,255,255,.92) !important;
+    caret-color: rgba(255,255,255,.92); /* blinking cursor */
+}
+
+    /* Placeholder color */
+    .form-control::placeholder,
+    textarea::placeholder {
+        color: rgba(255,255,255,.45);
+    }
+
+/* Number / date / time inputs on Chromium */
+input[type="number"],
+input[type="time"],
+input[type="date"],
+input[type="search"] {
+    color: rgba(255,255,255,.92) !important;
+}
+
+/* When focused */
+.form-control:focus,
+.form-select:focus,
+textarea:focus {
+    color: rgba(255,255,255,.92) !important;
+}
+
+/* =============== Buttons =============== */
+.btn {
+    border-radius: 14px;
+    padding: 10px 14px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary2));
+    border: 0;
+    font-weight: 800;
+}
+
+    .btn-primary:hover {
+        filter: brightness(1.05);
+    }
+
+.btn-primary-soft {
+    color: #051416;
+    background: linear-gradient(135deg, var(--primary), var(--primary2));
+    border: 0;
+    font-weight: 800;
+}
+
+    .btn-primary-soft:hover {
+        filter: brightness(1.03);
+    }
+
+.btn-ghost {
+    color: var(--text);
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+    .btn-ghost:hover {
+        background: rgba(255,255,255,.10);
+        border-color: rgba(255,255,255,.18);
+        color: var(--text);
+    }
+
+/* Better outline button on dark */
+.btn-outline-light {
+    border-color: rgba(255,255,255,.18);
+    color: var(--text);
+}
+
+    .btn-outline-light:hover {
+        background: rgba(255,255,255,.08);
+        border-color: rgba(255,255,255,.25);
+        color: var(--text);
+    }
+
+/* =============== Tables =============== */
+.table {
+    color: var(--text);
+}
+
+    .table thead th {
+        color: rgba(255,255,255,.75);
+        border-bottom: 1px solid rgba(255,255,255,.12) !important;
+        font-weight: 700;
+    }
+
+    .table td,
+    .table th {
+        border-top: 1px solid rgba(255,255,255,.10) !important;
+        vertical-align: middle;
+    }
+
+.table-hover tbody tr:hover {
+    background: rgba(255,255,255,.05);
+}
+
+/* thumbs */
+.thumb {
+    width: 54px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+/* Make sure text-muted looks good on dark */
+.text-muted {
+    color: rgba(255,255,255,.65) !important;
+}
+
+/* =============== Footer =============== */
+.app-footer {
+    border-top: 1px solid rgba(255,255,255,.10);
+    background: rgba(10, 24, 28, .45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 14px 0;
+    margin-top: 24px;
+}
+
+/* =============== Home / Hero =============== */
+.hero {
+    padding: 42px 18px;
+    text-align: center;
+}
+
+    .hero h1 {
+        font-size: clamp(2.2rem, 4vw, 3.2rem);
+        color: var(--text);
+        font-weight: 900;
+    }
+
+    .hero p {
+        color: var(--muted);
+        max-width: 760px;
+        margin: 10px auto 0;
+    }
+
+.hero-grid {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 14px;
+}
+
+.hero-card {
+    grid-column: span 12;
+}
+
+@media (min-width: 992px) {
+    .hero-card {
+        grid-column: span 4;
+    }
+}
+
+.hero-card h5 {
+    color: var(--text);
+    font-weight: 900;
+}
+
+.hero-card p {
+    color: var(--muted);
+    margin: 0;
+}
+
+/* Optional helper if you add a side column later */
+.hero-side {
+    max-width: 360px;
+    width: 100%;
+}
+
+@media (max-width: 991.98px) {
+    .hero-side {
+        max-width: 100%;
+    }
+}
